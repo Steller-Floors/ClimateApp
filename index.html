@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Enter your zip code to see outdoor weather conditions and predicted indoor humidity & EMC for hardwood floor health." />
+  <title>ClimateApp — Indoor Climate Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hero / Input Section -->
+  <header class="hero" id="hero">
+    <div class="hero-content">
+      <h1 class="logo">🌡️ ClimateApp</h1>
+      <p class="tagline">Predict indoor humidity for your hardwood floors</p>
+
+      <div class="input-group" id="input-group">
+        <div class="input-row">
+          <div class="field">
+            <label for="zip-input">Zip Code</label>
+            <input type="text" id="zip-input" placeholder="e.g. 90210" maxlength="5" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" />
+          </div>
+          <div class="field">
+            <label for="temp-input">Indoor Temp °F</label>
+            <input type="number" id="temp-input" value="72" min="55" max="85" step="1" />
+          </div>
+          <button id="search-btn" aria-label="Search">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Location display -->
+      <div class="location" id="location" style="display:none;">
+        <span id="location-text"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Loading spinner -->
+  <div class="loader-wrap" id="loader" style="display:none;">
+    <div class="loader"></div>
+  </div>
+
+  <!-- Error display -->
+  <div class="error-wrap" id="error" style="display:none;">
+    <p id="error-text"></p>
+  </div>
+
+  <!-- EMC Legend -->
+  <div class="legend" id="legend" style="display:none;">
+    <h2>Floor Health Guide</h2>
+    <div class="legend-items">
+      <span class="legend-chip ideal">🟢 6–9% EMC — Ideal</span>
+      <span class="legend-chip caution">🟡 4–6% or 9–12% — Caution</span>
+      <span class="legend-chip risk">🔴 &lt;4% or &gt;12% — Risk</span>
+    </div>
+  </div>
+
+  <!-- Day Cards Container -->
+  <main class="cards-container" id="cards-container"></main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Data from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · EMC via Hailwood-Horrobin equation</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
